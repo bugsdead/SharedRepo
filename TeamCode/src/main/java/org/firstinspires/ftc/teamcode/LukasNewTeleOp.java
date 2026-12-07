@@ -40,16 +40,16 @@ public class LukasNewTeleOp extends LinearOpMode {
 
             double DEADZONE = 0.2;
 
-            // Right joystick: Driving and strafing
+            // Left joystick: Driving and strafing
             double forward = Math.abs(gamepad1.left_stick_y) > DEADZONE
-                    ? -gamepad1.right_stick_y : 0;
+                    ? -gamepad1.left_stick_y : 0;
 
             double strafe = Math.abs(gamepad1.left_stick_x) > DEADZONE
-                    ? gamepad1.right_stick_x : 0;
-
-            // Left joystick: Zero-turn rotation
-            double turn = Math.abs(gamepad1.right_stick_x) > DEADZONE
                     ? gamepad1.left_stick_x : 0;
+
+            // Right joystick: Zero-turn rotation
+            double turn = Math.abs(gamepad1.right_stick_x) > DEADZONE
+                    ? gamepad1.right_stick_x : 0;
 
             // Mecanum drive calculations
             double fl = forward + strafe + turn;
